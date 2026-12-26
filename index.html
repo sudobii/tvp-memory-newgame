@@ -3,1294 +3,832 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>记忆码头 - 腾讯云TVP</title>
+<title>TVP 记忆码头 · 霓虹灯下的记忆挑战</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-
-html, body {
-  height: 100%;
-  overflow: hidden;
-}
-
-body {
-  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  background: linear-gradient(180deg, #0A1628 0%, #1A3558 40%, #2D1B4E 60%, #F4872C 85%, #FFB347 100%);
-  color: #fff;
-}
-
-.screen {
-  display: none;
-  height: 100vh;
-  height: 100dvh;
-  position: relative;
-}
-.screen.active {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-#start-screen {
-  text-align: center;
-  padding: 20px 16px;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.start-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  max-width: 360px;
-}
-
-.start-logo {
-  font-family: 'Arial Black', Arial, sans-serif;
-  font-size: clamp(2.5rem, 10vw, 4rem);
-  font-weight: 900;
-  color: #C9A96E;
-  letter-spacing: 6px;
-  text-shadow: 0 0 15px rgba(201, 169, 110, 0.4);
-  margin-bottom: 0.5rem;
-}
-
-.game-title {
-  font-size: clamp(1.8rem, 7vw, 2.8rem);
-  font-weight: bold;
-  margin-bottom: 0.3rem;
-  animation: neon-glow 2s ease-in-out infinite;
-  text-shadow: 0 0 10px #D4A853, 0 0 20px #D4A853, 0 0 40px #F4872C;
-  color: #FFE156;
-}
-
-.game-subtitle {
-  font-size: clamp(0.8rem, 3vw, 1rem);
-  color: #D4A853;
-  margin-bottom: 1.2rem;
-  opacity: 0.9;
-}
-
-.start-rules {
-  background: linear-gradient(145deg, #0F1A2E, #1A2744);
-  border: 1.5px solid rgba(212, 168, 83, 0.5);
-  border-radius: 10px;
-  padding: 14px 16px;
-  margin-bottom: 1.2rem;
-  text-align: center;
-  width: 100%;
-  box-shadow: 0 0 12px rgba(212, 168, 83, 0.1);
-}
-
-.start-rules h3 {
-  color: #FFE156;
-  font-size: 0.85rem;
-  margin-bottom: 10px;
-  text-shadow: 0 0 6px #D4A853;
-}
-
-.start-rules-list {
-  list-style: none;
-  padding: 0;
-}
-
-.start-rules-list li {
-  color: #ddd;
-  font-size: 0.78rem;
-  line-height: 2;
-  text-align: center;
-}
-
-.start-rules-prize {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(212, 168, 83, 0.25);
-  text-align: center;
-}
-
-.start-rules-prize p {
-  font-size: 0.78rem;
-  color: #FFE156;
-  line-height: 1.7;
-}
-
-.start-rules-prize .prize-warn {
-  color: #FF6B6B;
-  font-size: 0.72rem;
-  margin-top: 4px;
-}
-
-.start-rules-prize .wechat-notice {
-  color: #4FC3F7;
-  font-size: 0.72rem;
-  margin-top: 6px;
-  padding: 4px 8px;
-  background: rgba(79, 195, 247, 0.1);
-  border: 1px solid rgba(79, 195, 247, 0.3);
-  border-radius: 4px;
-  display: inline-block;
-}
-
-.btn {
-  padding: 14px 36px;
-  font-size: 1.1rem;
-  border: 2px solid #D4A853;
-  background: rgba(212, 168, 83, 0.15);
-  color: #FFE156;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.3s;
-  font-family: inherit;
-  text-shadow: 0 0 10px #D4A853;
-  box-shadow: 0 0 15px rgba(212, 168, 83, 0.3), inset 0 0 15px rgba(212, 168, 83, 0.1);
-  touch-action: manipulation;
-}
-.btn:active {
-  background: rgba(212, 168, 83, 0.35);
-  transform: scale(0.96);
-}
-
-.btn-sm {
-  padding: 10px 24px;
-  font-size: 0.9rem;
-}
-
-.btn-green {
-  border-color: #00FF88;
-  color: #00FF88;
-  background: rgba(0, 255, 136, 0.1);
-  box-shadow: 0 0 15px rgba(0, 255, 136, 0.25);
-  text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
-}
-.btn-green:active {
-  background: rgba(0, 255, 136, 0.25);
-}
-
-.btn-staff {
-  border-color: #00E5FF;
-  color: #00E5FF;
-  background: rgba(0, 229, 255, 0.1);
-  box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
-  text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
-  font-size: 1rem;
-  padding: 12px 30px;
-}
-.btn-staff:active {
-  background: rgba(0, 229, 255, 0.3);
-}
-
-.btn-danger {
-  border-color: #FF6B6B;
-  color: #FF6B6B;
-  background: rgba(255, 107, 107, 0.1);
-  box-shadow: 0 0 15px rgba(255, 107, 107, 0.2);
-  text-shadow: 0 0 8px rgba(255, 107, 107, 0.5);
-}
-
-#game-screen {
-  padding: 15px 10px 10px;
-  justify-content: center;
-  gap: 0;
-}
-
-.game-header {
-  text-align: center;
-  margin-bottom: 12px;
-}
-
-.level-title {
-  font-size: clamp(0.9rem, 3.8vw, 1.2rem);
-  color: #FFE156;
-  text-shadow: 0 0 12px #D4A853;
-  display: block;
-  margin-bottom: 8px;
-}
-
-.hud {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.hud-item {
-  font-size: 0.8rem;
-  color: #FFE156;
-  text-shadow: 0 0 8px #D4A853;
-  padding: 4px 10px;
-  border: 1px solid rgba(212, 168, 83, 0.4);
-  border-radius: 4px;
-  background: rgba(10, 22, 40, 0.7);
-}
-
-.hud-lives {
-  color: #FF6B6B;
-  text-shadow: 0 0 8px rgba(255, 107, 107, 0.5);
-}
-
-.card-grid {
-  display: grid;
-  gap: 8px;
-  justify-content: center;
-  align-content: center;
-  perspective: 1000px;
-  width: 100%;
-  max-width: 380px;
-  padding: 0 8px;
-}
-
-.grid-2x4 { grid-template-columns: repeat(4, 1fr); }
-.grid-3x4 { grid-template-columns: repeat(4, 1fr); }
-.grid-4x4 { grid-template-columns: repeat(4, 1fr); }
-
-.card {
-  aspect-ratio: 3 / 4;
-  cursor: pointer;
-  position: relative;
-  transform-style: preserve-3d;
-  width: 100%;
-  -webkit-user-select: none;
-  user-select: none;
-  touch-action: manipulation;
-}
-
-.card-inner {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.5s ease;
-}
-
-.card.flipped .card-inner {
-  transform: rotateY(180deg);
-}
-
-.card.matched {
-  pointer-events: none;
-}
-
-.card.matched .card-inner {
-  transform: rotateY(180deg);
-}
-
-.card.match-glow .card-front {
-  animation: glow-pulse 0.5s ease;
-}
-
-@keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 10px var(--card-glow), inset 0 0 20px rgba(255,255,255,0.05); }
-  50% { box-shadow: 0 0 25px var(--card-glow), 0 0 40px var(--card-glow), inset 0 0 30px rgba(255,255,255,0.1); }
-}
-
-.card.matched .card-front {
-  box-shadow: 0 0 12px rgba(0, 255, 136, 0.5);
-  border-color: #00FF88;
-}
-
-.card.no-transition .card-inner {
-  transition: none;
-}
-
-.card-face {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.card-back {
-  background: linear-gradient(145deg, #0B1D3A, #132848);
-  border: 2px solid #D4A853;
-  box-shadow: 0 0 8px rgba(212, 168, 83, 0.2);
-}
-
-.card-back-logo {
-  font-family: 'Arial Black', Arial, sans-serif;
-  font-size: clamp(1.1rem, 4.5vw, 1.6rem);
-  font-weight: 900;
-  color: #C9A96E;
-  letter-spacing: 2px;
-  text-shadow: 0 0 6px rgba(201, 169, 110, 0.3);
-}
-
-.card-front {
-  background: linear-gradient(145deg, #1E3A5F, #2A4D7A);
-  border: 2px solid var(--card-color, #D4A853);
-  box-shadow: 0 0 10px var(--card-glow, rgba(212, 168, 83, 0.3)),
-              inset 0 0 20px rgba(255, 255, 255, 0.05);
-  transform: rotateY(180deg);
-  padding: 6px;
-}
-
-.card-front .card-text {
-  font-size: clamp(0.5rem, 2.2vw, 0.8rem);
-  text-align: center;
-  font-weight: bold;
-  color: var(--card-color, #FFE156);
-  text-shadow: 0 0 6px var(--card-glow, rgba(212, 168, 83, 0.5));
-  line-height: 1.4;
-  max-width: 100%;
-}
-
-@keyframes neon-glow {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.85; }
-}
-
-.modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(5, 10, 20, 0.88);
-  z-index: 100;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-.modal-overlay.active { display: flex; }
-
-.modal {
-  background: linear-gradient(145deg, #0F1A2E, #1A2744);
-  border: 2px solid #D4A853;
-  border-radius: 12px;
-  padding: 28px 22px;
-  text-align: center;
-  max-width: 320px;
-  width: 100%;
-  box-shadow: 0 0 30px rgba(212, 168, 83, 0.2);
-}
-.modal h2 {
-  color: #FFE156;
-  font-size: 1.3rem;
-  margin-bottom: 10px;
-  text-shadow: 0 0 12px #D4A853;
-}
-.modal p {
-  color: #ccc;
-  margin-bottom: 18px;
-  line-height: 1.6;
-  font-size: 0.85rem;
-}
-.modal-fail h2 {
-  color: #FF6B6B;
-  text-shadow: 0 0 12px rgba(255, 107, 107, 0.5);
-}
-
-.confirm-modal {
-  background: linear-gradient(145deg, #1A0A0A, #2A1515);
-  border-color: #FF6B6B;
-}
-.confirm-modal h2 {
-  color: #FF6B6B;
-  text-shadow: 0 0 12px rgba(255, 107, 107, 0.5);
-}
-
-.staff-confirm-modal {
-  background: linear-gradient(145deg, #0A1A2A, #102840);
-  border-color: #00E5FF;
-}
-.staff-confirm-modal h2 {
-  color: #00E5FF;
-  text-shadow: 0 0 12px rgba(0, 229, 255, 0.5);
-}
-
-#complete-screen {
-  text-align: center;
-  padding: 20px 16px;
-  justify-content: center;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.complete-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-
-.complete-title {
-  font-size: clamp(1.6rem, 6.5vw, 2.2rem);
-  color: #FFE156;
-  margin-bottom: 16px;
-  text-shadow: 0 0 10px #D4A853, 0 0 20px #D4A853, 0 0 40px #F4872C;
-  animation: neon-glow 1.5s ease-in-out infinite;
-}
-
-.info-card {
-  background: linear-gradient(145deg, #0F1A2E, #1A2744);
-  border: 2px solid #D4A853;
-  border-radius: 10px;
-  padding: 18px 16px;
-  margin: 10px auto;
-  max-width: 320px;
-  width: 100%;
-  box-shadow: 0 0 15px rgba(212, 168, 83, 0.2);
-}
-.info-card h3 {
-  color: #FFE156;
-  font-size: 1rem;
-  margin-bottom: 8px;
-  text-shadow: 0 0 8px #D4A853;
-}
-.info-card p {
-  color: #ddd;
-  line-height: 1.7;
-  font-size: 0.85rem;
-}
-
-.code-card {
-  background: linear-gradient(145deg, #0A0E1A, #111B2E);
-  border: 2px solid;
-  border-radius: 10px;
-  padding: 18px 16px;
-  margin: 10px auto;
-  max-width: 320px;
-  width: 100%;
-  position: relative;
-  overflow: hidden;
-  animation: border-glow 2s ease-in-out infinite;
-}
-
-@keyframes border-glow {
-  0%, 100% { border-color: #D4A853; box-shadow: 0 0 12px rgba(212, 168, 83, 0.3); }
-  33% { border-color: #00E5FF; box-shadow: 0 0 12px rgba(0, 229, 255, 0.3); }
-  66% { border-color: #FF6B9D; box-shadow: 0 0 12px rgba(255, 107, 157, 0.3); }
-}
-
-.code-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(212, 168, 83, 0.03) 10px, rgba(212, 168, 83, 0.03) 20px);
-  animation: stripe-move 3s linear infinite;
-  pointer-events: none;
-}
-@keyframes stripe-move {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(28px); }
-}
-
-.code-label {
-  font-size: 0.75rem;
-  color: #999;
-  margin-bottom: 8px;
-  position: relative;
-}
-
-.verification-code {
-  font-size: clamp(1.3rem, 5.5vw, 1.8rem);
-  font-weight: bold;
-  font-family: 'Courier New', monospace;
-  letter-spacing: 2px;
-  padding: 6px;
-  position: relative;
-  animation: code-flash 0.8s ease-in-out infinite;
-}
-
-@keyframes code-flash {
-  0%, 100% { color: #FFE156; text-shadow: 0 0 8px #D4A853, 0 0 16px #D4A853; }
-  33% { color: #FFFFFF; text-shadow: 0 0 8px #fff, 0 0 16px #fff; }
-  66% { color: #00E5FF; text-shadow: 0 0 8px #00E5FF, 0 0 16px #00E5FF; }
-}
-
-.code-time {
-  font-size: 0.75rem;
-  color: #aaa;
-  margin-top: 6px;
-  position: relative;
-  font-family: 'Courier New', monospace;
-}
-.code-device {
-  font-size: 0.7rem;
-  color: #666;
-  margin-top: 4px;
-  position: relative;
-}
-
-.warning-text {
-  color: #FFFFFF;
-  font-size: 0.85rem;
-  margin-top: 16px;
-  max-width: 320px;
-  width: 100%;
-  line-height: 1.8;
-  background: rgba(255, 60, 60, 0.2);
-  border: 1px solid rgba(255, 100, 100, 0.5);
-  border-radius: 6px;
-  padding: 12px 14px;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
-}
-
-.staff-section {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px dashed rgba(0, 229, 255, 0.3);
-  max-width: 320px;
-  width: 100%;
-  text-align: center;
-}
-
-.staff-section .staff-label {
-  font-size: 0.7rem;
-  color: #888;
-  margin-bottom: 10px;
-}
-
-.btn-group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 12px;
-  width: 100%;
-  max-width: 280px;
-  align-items: center;
-}
-
-.redeemed-notice, .gameover-notice {
-  text-align: center;
-  padding: 20px;
-}
-.redeemed-notice h2 {
-  color: #FFE156;
-  font-size: 1.4rem;
-  margin-bottom: 12px;
-  text-shadow: 0 0 12px #D4A853;
-}
-.gameover-notice h2 {
-  color: #FF6B6B;
-  font-size: 1.4rem;
-  margin-bottom: 12px;
-  text-shadow: 0 0 12px rgba(255, 107, 107, 0.5);
-}
-.redeemed-notice p, .gameover-notice p {
-  color: #ccc;
-  margin-bottom: 20px;
-  font-size: 0.85rem;
-  line-height: 1.6;
-}
-
-.success-notice {
-  text-align: center;
-  padding: 20px;
-}
-.success-notice h2 {
-  color: #00FF88;
-  font-size: 1.4rem;
-  margin-bottom: 12px;
-  text-shadow: 0 0 12px rgba(0, 255, 136, 0.5);
-}
-.success-notice p {
-  color: #ccc;
-  margin-bottom: 20px;
-  font-size: 0.85rem;
-  line-height: 1.6;
-}
-
-.wave-decoration {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 35px;
-  pointer-events: none;
-  z-index: 50;
-  opacity: 0.5;
-}
-.wave-svg {
-  width: 200%;
-  height: 100%;
-  animation: wave-scroll 8s linear infinite;
-}
-@keyframes wave-scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@media (min-width: 600px) {
-  .card-grid { max-width: 420px; gap: 10px; }
-  .card-back-logo { font-size: 1.6rem; }
-}
+  :root{
+    --bg:#0a0a14;
+    --bg2:#141428;
+    --gold:#D4A853;
+    --gold-bright:#FFE156;
+    --text:#f0f0f5;
+    --muted:#9a9ab5;
+    --danger:#FF6B6B;
+    --card-radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+    background:radial-gradient(ellipse at 50% 0%,#1e1e3f 0%,var(--bg) 60%);
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* 霓虹背景光斑 */
+  body::before,body::after{
+    content:"";position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;z-index:0;
+  }
+  body::before{width:320px;height:320px;background:#5b2b8e;top:-80px;left:-80px;}
+  body::after{width:300px;height:300px;background:#0f5c8a;bottom:-80px;right:-80px;}
+
+  .app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:18px 16px 32px;min-height:100vh;display:flex;flex-direction:column;}
+
+  /* ===== 通用 screen ===== */
+  .screen{display:none;animation:fadeIn .35s ease;}
+  .screen.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  /* ===== 首页 ===== */
+  .brand-tag{text-align:center;letter-spacing:.4em;font-size:.75rem;color:var(--gold);margin-top:18px;text-transform:uppercase;}
+  .home-title{
+    text-align:center;margin-top:14px;font-size:2.1rem;font-weight:800;line-height:1.25;
+    background:linear-gradient(90deg,#FFE156,#D4A853 40%,#4FC3F7);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 14px rgba(212,168,83,.45));
+  }
+  .home-sub{text-align:center;color:var(--muted);margin-top:8px;font-size:.9rem;letter-spacing:.1em;}
+  .rules{
+    margin-top:22px;background:rgba(255,255,255,.045);border:1px solid rgba(212,168,83,.28);
+    border-radius:16px;padding:18px 16px;backdrop-filter:blur(6px);
+  }
+  .rules h2{font-size:1rem;color:var(--gold-bright);margin-bottom:12px;letter-spacing:.05em;}
+  .rules ul{list-style:none;}
+  .rules li{font-size:.86rem;color:#d6d6e6;line-height:1.7;margin-bottom:8px;padding-left:2px;}
+  .rules li.divider{margin:12px 0 4px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.14);color:#ffb3b3;font-size:.8rem;}
+  .btn{
+    display:block;width:100%;margin-top:22px;padding:16px;border:none;border-radius:50px;
+    font-size:1.05rem;font-weight:700;letter-spacing:.2em;color:#1a1206;cursor:pointer;
+    background:linear-gradient(90deg,#FFE156,#D4A853);
+    box-shadow:0 6px 24px rgba(212,168,83,.45);
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn.ghost{background:transparent;color:var(--muted);box-shadow:none;border:1px solid rgba(255,255,255,.2);margin-top:12px;font-size:.85rem;letter-spacing:.1em;}
+
+  /* ===== 游戏 HUD ===== */
+  .game-head{text-align:center;margin-bottom:14px;}
+  .level-title{font-size:1.05rem;color:var(--gold-bright);letter-spacing:.06em;font-weight:700;}
+  .hud{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap;}
+  .hud-item{
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+    border-radius:30px;padding:7px 16px;font-size:.85rem;color:#e6e6f0;min-width:74px;text-align:center;
+  }
+  .hud-item b{color:var(--gold-bright);font-weight:700;}
+
+  /* ===== 卡牌网格 ===== */
+  .card-grid{display:grid;gap:10px;margin-top:6px;perspective:1000px;}
+  .grid-2x4{grid-template-columns:repeat(4,1fr);}
+  .grid-3x4{grid-template-columns:repeat(4,1fr);}
+  .grid-4x4{grid-template-columns:repeat(4,1fr);}
+  .card{aspect-ratio:3/4;cursor:pointer;position:relative;}
+  .card-inner{
+    position:relative;width:100%;height:100%;transform-style:preserve-3d;
+    transition:transform .5s cubic-bezier(.4,.0,.2,1);
+  }
+  .card.flipped .card-inner{transform:rotateY(180deg);}
+  .card.no-transition .card-inner{transition:none;}
+  .card-face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border-radius:var(--card-radius);display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .card-back{
+    background:linear-gradient(145deg,#232345,#14142b);
+    border:1px solid rgba(212,168,83,.4);
+    box-shadow:inset 0 0 20px rgba(212,168,83,.12);
+  }
+  .card-back-logo{
+    font-weight:800;font-size:1.1rem;letter-spacing:.05em;color:var(--gold);
+    text-shadow:0 0 12px rgba(212,168,83,.7);
+  }
+  .card-front{
+    transform:rotateY(180deg);
+    background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+    border:1.5px solid var(--card-color,#D4A853);
+    box-shadow:0 0 14px var(--card-glow,rgba(212,168,83,.5)),inset 0 0 16px rgba(255,255,255,.06);
+    padding:6px;
+  }
+  .card-text{
+    font-size:.72rem;font-weight:700;text-align:center;line-height:1.3;
+    color:var(--card-color,#D4A853);text-shadow:0 0 8px var(--card-glow,rgba(212,168,83,.5));
+    word-break:break-word;
+  }
+  .card.matched{animation:pop .4s ease;}
+  .card.matched .card-front{box-shadow:0 0 22px var(--card-glow),inset 0 0 20px var(--card-glow);}
+  .match-glow{animation:matchGlow .6s ease;}
+  @keyframes pop{0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}}
+  @keyframes matchGlow{0%{filter:brightness(1);}40%{filter:brightness(1.7);}100%{filter:brightness(1);}}
+
+  /* ===== 弹窗 ===== */
+  .modal{
+    position:fixed;inset:0;background:rgba(5,5,15,.82);backdrop-filter:blur(4px);
+    display:none;align-items:center;justify-content:center;z-index:50;padding:24px;
+  }
+  .modal.active{display:flex;}
+  .modal-box{
+    background:linear-gradient(160deg,#1d1d3a,#12122a);border:1px solid rgba(212,168,83,.4);
+    border-radius:20px;padding:28px 24px;max-width:340px;width:100%;text-align:center;
+    box-shadow:0 10px 50px rgba(0,0,0,.6);animation:fadeIn .25s ease;
+  }
+  .modal-box h3{font-size:1.25rem;color:var(--gold-bright);margin-bottom:10px;}
+  .modal-box p{font-size:.9rem;color:#cfcfde;line-height:1.7;margin-bottom:6px;}
+  .modal-box .btn{margin-top:18px;}
+  .modal-box .btn.cancel{background:transparent;color:var(--muted);box-shadow:none;border:1px solid rgba(255,255,255,.2);letter-spacing:.1em;}
+  .staff-label{font-size:.78rem;color:var(--muted);margin-bottom:4px;}
+
+  /* ===== 兑奖/结算页 ===== */
+  .complete-content{text-align:center;padding-top:10px;}
+  .complete-title{
+    font-size:1.7rem;font-weight:800;margin:14px 0;
+    background:linear-gradient(90deg,#FFE156,#4FC3F7);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 12px rgba(212,168,83,.4));
+  }
+  .info-card,.code-card{
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+    border-radius:16px;padding:18px 16px;margin-top:16px;text-align:center;
+  }
+  .info-card h3{font-size:1rem;color:var(--gold-bright);margin-bottom:8px;}
+  .info-card p{font-size:.88rem;color:#d0d0e0;line-height:1.8;}
+  .code-card{border-color:rgba(212,168,83,.45);background:rgba(212,168,83,.07);}
+  .code-label{font-size:.8rem;color:var(--muted);letter-spacing:.1em;}
+  .verification-code{
+    font-family:"SF Mono",Menlo,Consolas,monospace;font-size:1.5rem;font-weight:800;
+    color:var(--gold-bright);letter-spacing:.06em;margin:12px 0 6px;
+    text-shadow:0 0 16px rgba(255,225,86,.6);
+  }
+  .code-time{font-size:.78rem;color:var(--muted);}
+  .code-device{margin-top:10px;font-size:.78rem;color:#7ee8a0;}
+  .warning-text{margin-top:16px;font-size:.78rem;color:#ffb3b3;line-height:1.7;}
+  .staff-section{margin-top:22px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.16);}
+  .staff-label{margin-bottom:12px;display:block;}
+  .btn-staff{background:linear-gradient(90deg,#4FC3F7,#0288D1);color:#04202e;box-shadow:0 6px 22px rgba(79,195,247,.4);}
+  .success-notice h2,.gameover-notice h2,.redeemed-notice h2{font-size:1.4rem;margin:20px 0 12px;}
+  .success-notice p,.gameover-notice p,.redeemed-notice p{font-size:.9rem;color:#cfcfde;line-height:1.8;margin-bottom:8px;}
+  .success-notice{padding:10px 0;}
+  footer{margin-top:auto;padding-top:26px;text-align:center;font-size:.7rem;color:rgba(255,255,255,.28);letter-spacing:.1em;}
 </style>
 </head>
 <body>
+<div class="app">
 
-<div id="start-screen" class="screen active">
-  <div class="start-content">
-    <div class="start-logo">TVP</div>
-    <h1 class="game-title">记 忆 码 头</h1>
-    <p class="game-subtitle">霓虹灯下的记忆挑战</p>
-    <div class="start-rules">
-      <h3>📜 游戏规则</h3>
-      <ul class="start-rules-list">
+  <!-- ===== 首页 ===== -->
+  <section id="home-screen" class="screen active">
+    <div class="brand-tag">TENCENT CLOUD TVP</div>
+    <h1 class="home-title">TVP 记忆码头</h1>
+    <p class="home-sub">霓虹灯下的记忆挑战</p>
+
+    <div class="rules">
+      <h2>📜 游戏规则</h2>
+      <ul>
         <li>🃏 点击翻开卡牌，找出内容相同的两张配对</li>
         <li>🎯 共三关：4对 → 6对 → 8对，难度递增</li>
         <li>⏱️ 第一关无时限 · 第二关30秒 · 第三关50秒</li>
         <li>❤️ 共3次失败机会，用完即游戏结束</li>
         <li>⚠️ 每人仅一次兑奖机会，通关后请先兑奖！</li>
+        <li class="divider">🎁 通关三关 → 获得兑奖码 → 前往展位抽奖</li>
+        <li>⚠️ 失败3次或兑奖后重新开始，均无法再次兑奖</li>
+        <li>📱 仅限微信扫码通关兑奖，其他浏览器通关无效</li>
       </ul>
-      <div class="start-rules-prize">
-        <p>🎁 通关三关 → 获得兑奖码 → 前往展位抽奖</p>
-        <p class="prize-warn">⚠️ 失败3次或兑奖后重新开始，均无法再次兑奖</p>
-        <p class="wechat-notice">📱 仅限微信扫码通关兑奖，其他浏览器通关无效</p>
+    </div>
+
+    <button class="btn" onclick="startGame()">开 始 挑 战</button>
+    <footer>腾讯云 TVP · 记忆码头</footer>
+  </section>
+
+  <!-- ===== 游戏页 ===== -->
+  <section id="game-screen" class="screen">
+    <div class="game-head">
+      <div class="level-title" id="level-title">第一关</div>
+      <div class="hud">
+        <div class="hud-item" id="hud-timer" style="display:none;">⏱ <b id="timer-text">60</b>s</div>
+        <div class="hud-item">👣 <b id="steps-text">0</b> 步</div>
+        <div class="hud-item">❤️ <b id="lives-text">3</b></div>
       </div>
     </div>
-    <button class="btn" onclick="startGame()">开 始 挑 战</button>
-  </div>
+    <div id="card-grid" class="card-grid grid-2x4"></div>
+  </section>
+
+  <!-- ===== 结算/兑奖页 ===== -->
+  <section id="complete-screen" class="screen"></section>
 </div>
 
-<div id="game-screen" class="screen">
-  <div class="game-header">
-    <span class="level-title" id="level-title"></span>
-    <div class="hud">
-      <span class="hud-item" id="hud-timer" style="display:none;">⏱ <span id="timer-text">60</span>s</span>
-      <span class="hud-item" id="hud-steps">👣 <span id="steps-text">0</span> 步</span>
-      <span class="hud-item hud-lives" id="hud-lives">❤️ <span id="lives-text">3</span></span>
-    </div>
-  </div>
-  <div class="card-grid" id="card-grid"></div>
-</div>
-
-<div class="modal-overlay" id="level-modal">
-  <div class="modal">
-    <h2 id="modal-title">🎉 过关！</h2>
-    <p id="modal-text"></p>
+<!-- ===== 过关弹窗 ===== -->
+<div id="level-modal" class="modal">
+  <div class="modal-box">
+    <h3 id="modal-title">🎉 过关！</h3>
+    <p id="modal-text">用了 0 步完成！</p>
     <button class="btn" onclick="nextLevel()">下一关</button>
   </div>
 </div>
 
-<div class="modal-overlay" id="fail-modal">
-  <div class="modal modal-fail">
-    <h2 id="fail-title">⏱ 时间到！</h2>
-    <p id="fail-text"></p>
+<!-- ===== 失败弹窗 ===== -->
+<div id="fail-modal" class="modal">
+  <div class="modal-box">
+    <h3 id="fail-title">⏱ 时间到！</h3>
+    <p id="fail-text">剩余机会：2 次</p>
     <button class="btn" id="fail-btn">重 试</button>
   </div>
 </div>
 
-<!-- 工作人员确认兑奖弹窗 -->
-<div class="modal-overlay" id="staff-confirm-modal">
-  <div class="modal staff-confirm-modal">
-    <h2>👨‍💼 工作人员确认</h2>
-    <p>确认该玩家已完成扭蛋机兑奖？<br>确认后该账号将无法再次兑奖。</p>
-    <div class="btn-group">
-      <button class="btn btn-sm btn-staff" onclick="staffConfirmRedeem()">✅ 确认已兑奖</button>
-      <button class="btn btn-sm" onclick="closeStaffConfirm()">取消</button>
-    </div>
+<!-- ===== 工作人员确认弹窗 ===== -->
+<div id="staff-confirm-modal" class="modal">
+  <div class="modal-box">
+    <h3>👨‍💼 工作人员确认</h3>
+    <p>确认该玩家已完成扭蛋机兑奖？</p>
+    <p style="font-size:.8rem;color:#ffb3b3;">确认后该账号将无法再次兑奖。</p>
+    <button class="btn" onclick="staffConfirmRedeem()">✅ 确认已兑奖</button>
+    <button class="btn cancel" onclick="closeStaffConfirm()">取消</button>
   </div>
 </div>
 
-<div id="complete-screen" class="screen"></div>
-
-<div class="wave-decoration">
-  <svg class="wave-svg" viewBox="0 0 1200 50" preserveAspectRatio="none">
-    <path d="M0,25 C150,45 350,5 600,25 C850,45 1050,5 1200,25 L1200,50 L0,50 Z" fill="rgba(244,135,44,0.25)"/>
-    <path d="M0,30 C200,48 400,12 600,30 C800,48 1000,12 1200,30 L1200,50 L0,50 Z" fill="rgba(244,135,44,0.15)"/>
-  </svg>
-</div>
-
 <script>
-const DISPLAY_NAMES = {
-  '腾讯云TVP': '腾讯云TVP',
-  '腾讯云开发者社区': '腾讯云开发者<br>社区',
-  '腾讯云架构师技术同盟': '腾讯云架构师<br>技术同盟',
-  'WorkBuddy': 'WorkBuddy',
-  '腾讯iOA': '腾讯iOA',
-  '腾讯元宝': '腾讯元宝',
-  'Hy3': 'Hy3',
-  'CloudQ': 'CloudQ'
-};
+  const DISPLAY_NAMES = {
+    '腾讯云TVP': '腾讯云TVP',
+    '腾讯云开发者社区': '腾讯云开发者<br>社区',
+    '腾讯云架构师技术同盟': '腾讯云架构师<br>技术同盟',
+    'WorkBuddy': 'WorkBuddy',
+    '腾讯云开发者星盟': '腾讯云开发者<br>星盟',
+    'Hy4': 'Hy4',
+    '腾讯iOA': '腾讯iOA',
+    'CloudQ': 'CloudQ'
+  };
 
-const LEVELS = [
-  {
-    name: '第一关「霓虹初亮」',
-    gridClass: 'grid-2x4',
-    pairs: ['腾讯云TVP', '腾讯云开发者社区', '腾讯云架构师技术同盟', 'WorkBuddy'],
-    time: null,
-    preview: true
-  },
-  {
-    name: '第二关「浪潮涌动」',
-    gridClass: 'grid-3x4',
-    pairs: ['腾讯云TVP', '腾讯云开发者社区', '腾讯云架构师技术同盟', 'WorkBuddy', '腾讯iOA', '腾讯元宝'],
-    time: 30,
-    preview: false
-  },
-  {
-    name: '第三关「破晓时分」',
-    gridClass: 'grid-4x4',
-    pairs: ['腾讯云TVP', '腾讯云开发者社区', '腾讯云架构师技术同盟', 'WorkBuddy', '腾讯iOA', '腾讯元宝', 'Hy3', 'CloudQ'],
-    time: 50,
-    preview: false
-  }
-];
+  const LEVELS = [
+    {
+      name: '第一关「霓虹初亮」',
+      gridClass: 'grid-2x4',
+      pairs: ['腾讯云TVP', '腾讯云开发者社区', '腾讯云架构师技术同盟', 'WorkBuddy'],
+      time: null,
+      preview: true
+    },
+    {
+      name: '第二关「浪潮涌动」',
+      gridClass: 'grid-3x4',
+      pairs: ['腾讯云TVP', '腾讯云开发者社区', '腾讯云架构师技术同盟', 'WorkBuddy', '腾讯云开发者星盟', 'Hy4'],
+      time: 30,
+      preview: false
+    },
+    {
+      name: '第三关「破晓时分」',
+      gridClass: 'grid-4x4',
+      pairs: ['腾讯云TVP', '腾讯云开发者社区', '腾讯云架构师技术同盟', 'WorkBuddy', '腾讯云开发者星盟', 'Hy4', '腾讯iOA', 'CloudQ'],
+      time: 50,
+      preview: false
+    }
+  ];
 
-const CARD_COLORS = {
-  '腾讯云TVP': { color: '#D4A853', glow: 'rgba(212,168,83,0.5)' },
-  '腾讯云开发者社区': { color: '#4FC3F7', glow: 'rgba(79,195,247,0.5)' },
-  '腾讯云架构师技术同盟': { color: '#FFA726', glow: 'rgba(255,167,38,0.5)' },
-  'WorkBuddy': { color: '#FFE156', glow: 'rgba(255,225,86,0.5)' },
-  '腾讯iOA': { color: '#00E5FF', glow: 'rgba(0,229,255,0.5)' },
-  '腾讯元宝': { color: '#00FF88', glow: 'rgba(0,255,136,0.5)' },
-  'Hy3': { color: '#E040FB', glow: 'rgba(224,64,251,0.5)' },
-  'CloudQ': { color: '#B388FF', glow: 'rgba(179,136,255,0.5)' }
-};
+  const CARD_COLORS = {
+    '腾讯云TVP': { color: '#D4A853', glow: 'rgba(212,168,83,0.5)' },
+    '腾讯云开发者社区': { color: '#4FC3F7', glow: 'rgba(79,195,247,0.5)' },
+    '腾讯云架构师技术同盟': { color: '#FFA726', glow: 'rgba(255,167,38,0.5)' },
+    'WorkBuddy': { color: '#FFE156', glow: 'rgba(255,225,86,0.5)' },
+    '腾讯云开发者星盟': { color: '#00FF88', glow: 'rgba(0,255,136,0.5)' },
+    'Hy4': { color: '#E040FB', glow: 'rgba(224,64,251,0.5)' },
+    '腾讯iOA': { color: '#00E5FF', glow: 'rgba(0,229,255,0.5)' },
+    'CloudQ': { color: '#B388FF', glow: 'rgba(179,136,255,0.5)' }
+  };
 
-const MAX_LIVES = 3;
+  const MAX_LIVES = 3;
 
-let state = {
-  currentLevel: 0,
-  cards: [],
-  flippedCards: [],
-  isLocked: false,
-  matchCount: 0,
-  steps: 0,
-  timer: null,
-  timeLeft: 0,
-  totalPairs: 0,
-  lives: MAX_LIVES,
-  canRedeem: false
-};
+  let state = {
+    currentLevel: 0,
+    cards: [],
+    flippedCards: [],
+    isLocked: false,
+    matchCount: 0,
+    steps: 0,
+    timer: null,
+    timeLeft: 0,
+    totalPairs: 0,
+    lives: MAX_LIVES,
+    canRedeem: false
+  };
 
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
-
-// ============ 微信检测 ============
-function isWechat() {
-  return /MicroMessenger/i.test(navigator.userAgent);
-}
-
-// ============ 状态管理 ============
-// 通关状态（已通关但未兑奖）
-function markPassed() {
-  localStorage.setItem('tvp_passed', 'true');
-  localStorage.setItem('tvp_pass_time', Date.now().toString());
-  sessionStorage.setItem('tvp_passed', 'true');
-}
-
-function isPassed() {
-  return localStorage.getItem('tvp_passed') === 'true' || sessionStorage.getItem('tvp_passed') === 'true';
-}
-
-// 已兑奖状态（工作人员确认后）
-function isRedeemed() {
-  if (localStorage.getItem('tvp_redeemed') === 'true') return true;
-  if (sessionStorage.getItem('tvp_redeemed') === 'true') return true;
-  if (document.cookie.indexOf('tvp_redeemed=true') !== -1) return true;
-  return false;
-}
-
-function markRedeemed() {
-  localStorage.setItem('tvp_redeemed', 'true');
-  sessionStorage.setItem('tvp_redeemed', 'true');
-  const expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toUTCString();
-  document.cookie = `tvp_redeemed=true;expires=${expires};path=/`;
-  try {
-    const req = indexedDB.open('tvp_game', 1);
-    req.onupgradeneeded = (e) => { e.target.result.createObjectStore('status'); };
-    req.onsuccess = (e) => {
-      const db = e.target.result;
-      db.transaction('status', 'readwrite').objectStore('status').put(true, 'redeemed');
-    };
-  } catch(e) {}
-}
-
-// 失败状态
-function markGameOver() {
-  localStorage.setItem('tvp_gameover', 'true');
-  sessionStorage.setItem('tvp_gameover', 'true');
-  const expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toUTCString();
-  document.cookie = `tvp_gameover=true;expires=${expires};path=/`;
-}
-
-function isGameOver() {
-  if (localStorage.getItem('tvp_gameover') === 'true') return true;
-  if (sessionStorage.getItem('tvp_gameover') === 'true') return true;
-  if (document.cookie.indexOf('tvp_gameover=true') !== -1) return true;
-  return false;
-}
-
-function checkIndexedDB(callback) {
-  try {
-    const req = indexedDB.open('tvp_game', 1);
-    req.onupgradeneeded = (e) => { e.target.result.createObjectStore('status'); };
-    req.onsuccess = (e) => {
-      const db = e.target.result;
-      const get = db.transaction('status', 'readonly').objectStore('status').get('redeemed');
-      get.onsuccess = () => { callback(!!get.result); };
-      get.onerror = () => { callback(false); };
-    };
-    req.onerror = () => { callback(false); };
-  } catch(e) { callback(false); }
-}
-
-// ============ 开始游戏 ============
-function startGame() {
-  if (isRedeemed()) {
-    showScreen('complete-screen');
-    renderRedeemedPage();
-    return;
-  }
-  // 已通关未兑奖 → 直接显示兑奖页
-  if (isPassed() && !isRedeemed()) {
-    showRedeemScreen();
-    return;
-  }
-  state.canRedeem = !isGameOver();
-  state.lives = MAX_LIVES;
-  state.currentLevel = 0;
-  startLevel(0);
-}
-
-function startLevel(levelIndex) {
-  const level = LEVELS[levelIndex];
-  state.currentLevel = levelIndex;
-  state.flippedCards = [];
-  state.isLocked = false;
-  state.matchCount = 0;
-  state.steps = 0;
-  state.totalPairs = level.pairs.length;
-
-  if (state.timer) { clearInterval(state.timer); state.timer = null; }
-
-  document.getElementById('level-title').textContent = level.name;
-  document.getElementById('steps-text').textContent = '0';
-  document.getElementById('lives-text').textContent = state.lives;
-
-  const timerEl = document.getElementById('hud-timer');
-  if (level.time) {
-    timerEl.style.display = 'inline';
-    state.timeLeft = level.time;
-    document.getElementById('timer-text').textContent = level.time;
-  } else {
-    timerEl.style.display = 'none';
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
   }
 
-  let cards = [];
-  level.pairs.forEach((name, idx) => {
-    cards.push({ id: idx * 2, name, matched: false });
-    cards.push({ id: idx * 2 + 1, name, matched: false });
-  });
-  state.cards = shuffleArray(cards);
+  // ============ 微信检测 ============
+  function isWechat() {
+    return /MicroMessenger/i.test(navigator.userAgent);
+  }
 
-  renderCards(level.gridClass);
-  showScreen('game-screen');
+  // ============ 状态管理 ============
+  // 通关状态（已通关但未兑奖）
+  function markPassed() {
+    localStorage.setItem('tvp_passed', 'true');
+    localStorage.setItem('tvp_pass_time', Date.now().toString());
+    sessionStorage.setItem('tvp_passed', 'true');
+  }
 
-  if (level.preview) {
-    state.isLocked = true;
-    document.querySelectorAll('.card').forEach(c => c.classList.add('flipped'));
-    setTimeout(() => {
-      document.querySelectorAll('.card').forEach(c => c.classList.remove('flipped'));
+  function isPassed() {
+    return localStorage.getItem('tvp_passed') === 'true' || sessionStorage.getItem('tvp_passed') === 'true';
+  }
+
+  // 已兑奖状态（工作人员确认后）
+  function isRedeemed() {
+    if (localStorage.getItem('tvp_redeemed') === 'true') return true;
+    if (sessionStorage.getItem('tvp_redeemed') === 'true') return true;
+    if (document.cookie.indexOf('tvp_redeemed=true') !== -1) return true;
+    return false;
+  }
+
+  function markRedeemed() {
+    localStorage.setItem('tvp_redeemed', 'true');
+    sessionStorage.setItem('tvp_redeemed', 'true');
+    const expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toUTCString();
+    document.cookie = `tvp_redeemed=true;expires=${expires};path=/`;
+    try {
+      const req = indexedDB.open('tvp_game', 1);
+      req.onupgradeneeded = (e) => { e.target.result.createObjectStore('status'); };
+      req.onsuccess = (e) => {
+        const db = e.target.result;
+        db.transaction('status', 'readwrite').objectStore('status').put(true, 'redeemed');
+      };
+    } catch(e) {}
+  }
+
+  // 失败状态
+  function markGameOver() {
+    localStorage.setItem('tvp_gameover', 'true');
+    sessionStorage.setItem('tvp_gameover', 'true');
+    const expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toUTCString();
+    document.cookie = `tvp_gameover=true;expires=${expires};path=/`;
+  }
+
+  function isGameOver() {
+    if (localStorage.getItem('tvp_gameover') === 'true') return true;
+    if (sessionStorage.getItem('tvp_gameover') === 'true') return true;
+    if (document.cookie.indexOf('tvp_gameover=true') !== -1) return true;
+    return false;
+  }
+
+  function checkIndexedDB(callback) {
+    try {
+      const req = indexedDB.open('tvp_game', 1);
+      req.onupgradeneeded = (e) => { e.target.result.createObjectStore('status'); };
+      req.onsuccess = (e) => {
+        const db = e.target.result;
+        const get = db.transaction('status', 'readonly').objectStore('status').get('redeemed');
+        get.onsuccess = () => { callback(!!get.result); };
+        get.onerror = () => { callback(false); };
+      };
+      req.onerror = () => { callback(false); };
+    } catch(e) { callback(false); }
+  }
+
+  // ============ 开始游戏 ============
+  function startGame() {
+    if (isRedeemed()) {
+      showScreen('complete-screen');
+      renderRedeemedPage();
+      return;
+    }
+    // 已通关未兑奖 → 直接显示兑奖页
+    if (isPassed() && !isRedeemed()) {
+      showRedeemScreen();
+      return;
+    }
+    state.canRedeem = !isGameOver();
+    state.lives = MAX_LIVES;
+    state.currentLevel = 0;
+    startLevel(0);
+  }
+
+  function startLevel(levelIndex) {
+    const level = LEVELS[levelIndex];
+    state.currentLevel = levelIndex;
+    state.flippedCards = [];
+    state.isLocked = false;
+    state.matchCount = 0;
+    state.steps = 0;
+    state.totalPairs = level.pairs.length;
+
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+
+    document.getElementById('level-title').textContent = level.name;
+    document.getElementById('steps-text').textContent = '0';
+    document.getElementById('lives-text').textContent = state.lives;
+
+    const timerEl = document.getElementById('hud-timer');
+    if (level.time) {
+      timerEl.style.display = 'inline-block';
+      state.timeLeft = level.time;
+      document.getElementById('timer-text').textContent = level.time;
+    } else {
+      timerEl.style.display = 'none';
+    }
+
+    let cards = [];
+    level.pairs.forEach((name, idx) => {
+      cards.push({ id: idx * 2, name, matched: false });
+      cards.push({ id: idx * 2 + 1, name, matched: false });
+    });
+    state.cards = shuffleArray(cards);
+
+    renderCards(level.gridClass);
+    showScreen('game-screen');
+
+    if (level.preview) {
+      state.isLocked = true;
+      document.querySelectorAll('.card').forEach(c => c.classList.add('flipped'));
       setTimeout(() => {
-        state.isLocked = false;
-        if (level.time) startTimer();
-      }, 550);
-    }, 2000);
-  } else {
-    if (level.time) startTimer();
+        document.querySelectorAll('.card').forEach(c => c.classList.remove('flipped'));
+        setTimeout(() => {
+          state.isLocked = false;
+          if (level.time) startTimer();
+        }, 550);
+      }, 2000);
+    } else {
+      if (level.time) startTimer();
+    }
   }
-}
 
-function renderCards(gridClass) {
-  const grid = document.getElementById('card-grid');
-  grid.className = 'card-grid ' + gridClass;
-  grid.innerHTML = '';
+  function renderCards(gridClass) {
+    const grid = document.getElementById('card-grid');
+    grid.className = 'card-grid ' + gridClass;
+    grid.innerHTML = '';
 
-  state.cards.forEach((card, index) => {
-    const colors = CARD_COLORS[card.name] || { color: '#D4A853', glow: 'rgba(212,168,83,0.5)' };
-    const displayText = DISPLAY_NAMES[card.name] || card.name;
-    const el = document.createElement('div');
-    el.className = 'card';
-    el.dataset.index = index;
-    el.style.setProperty('--card-color', colors.color);
-    el.style.setProperty('--card-glow', colors.glow);
+    state.cards.forEach((card, index) => {
+      const colors = CARD_COLORS[card.name] || { color: '#D4A853', glow: 'rgba(212,168,83,0.5)' };
+      const displayText = DISPLAY_NAMES[card.name] || card.name;
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.dataset.index = index;
+      el.style.setProperty('--card-color', colors.color);
+      el.style.setProperty('--card-glow', colors.glow);
 
-    el.innerHTML = `
-      <div class="card-inner">
-        <div class="card-face card-back">
-          <span class="card-back-logo">TVP</span>
+      el.innerHTML = `
+        <div class="card-inner">
+          <div class="card-face card-back">
+            <span class="card-back-logo">TVP</span>
+          </div>
+          <div class="card-face card-front">
+            <span class="card-text">${displayText}</span>
+          </div>
         </div>
-        <div class="card-face card-front">
-          <span class="card-text">${displayText}</span>
+      `;
+
+      el.addEventListener('pointerup', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        handleCardClick(index, el);
+      });
+
+      grid.appendChild(el);
+    });
+  }
+
+  function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function handleCardClick(index, el) {
+    if (state.isLocked) return;
+    if (state.cards[index].matched) return;
+    if (el.classList.contains('flipped')) return;
+
+    el.classList.remove('no-transition');
+    el.classList.add('flipped');
+    state.flippedCards.push({ index, el });
+
+    if (state.flippedCards.length === 2) {
+      state.steps++;
+      document.getElementById('steps-text').textContent = state.steps;
+      state.isLocked = true;
+
+      const [c1, c2] = state.flippedCards;
+      const name1 = state.cards[c1.index].name;
+      const name2 = state.cards[c2.index].name;
+
+      if (name1 === name2) {
+        setTimeout(() => {
+          state.cards[c1.index].matched = true;
+          state.cards[c2.index].matched = true;
+          c1.el.classList.add('matched', 'match-glow');
+          c2.el.classList.add('matched', 'match-glow');
+          state.matchCount++;
+          state.flippedCards = [];
+          state.isLocked = false;
+
+          if (state.matchCount === state.totalPairs) {
+            setTimeout(() => levelComplete(), 300);
+          }
+        }, 300);
+      } else {
+        setTimeout(() => {
+          c1.el.classList.add('no-transition');
+          c2.el.classList.add('no-transition');
+          requestAnimationFrame(() => {
+            c1.el.classList.remove('flipped');
+            c2.el.classList.remove('flipped');
+            requestAnimationFrame(() => {
+              c1.el.classList.remove('no-transition');
+              c2.el.classList.remove('no-transition');
+              state.flippedCards = [];
+              state.isLocked = false;
+            });
+          });
+        }, 800);
+      }
+    }
+  }
+
+  function startTimer() {
+    state.timer = setInterval(() => {
+      state.timeLeft--;
+      document.getElementById('timer-text').textContent = state.timeLeft;
+      if (state.timeLeft <= 0) {
+        clearInterval(state.timer);
+        state.timer = null;
+        state.isLocked = true;
+        handleLevelFail();
+      }
+    }, 1000);
+  }
+
+  function handleLevelFail() {
+    state.lives--;
+    document.getElementById('lives-text').textContent = state.lives;
+
+    if (state.lives <= 0) {
+      showGameOver();
+    } else {
+      document.getElementById('fail-title').textContent = '⏱ 时间到！';
+      document.getElementById('fail-text').textContent = `剩余机会：${state.lives} 次`;
+      const btn = document.getElementById('fail-btn');
+      btn.textContent = '重 试';
+      btn.onclick = retryLevel;
+      document.getElementById('fail-modal').classList.add('active');
+    }
+  }
+
+  function showGameOver() {
+    markGameOver();
+    state.canRedeem = false;
+
+    document.getElementById('complete-screen').innerHTML = `
+      <div class="complete-content">
+        <div class="gameover-notice">
+          <h2>😢 很遗憾，挑战失败</h2>
+          <p>三次机会已用完<br>感谢参与腾讯云TVP记忆码头！</p>
+          <button class="btn" onclick="restartGame()">重新开始（仅娱乐）</button>
+        </div>
+      </div>
+    `;
+    showScreen('complete-screen');
+  }
+
+  function restartGame() {
+    state.canRedeem = false;
+    state.lives = MAX_LIVES;
+    state.currentLevel = 0;
+    startLevel(0);
+  }
+
+  function levelComplete() {
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+    if (state.currentLevel === LEVELS.length - 1) {
+      if (state.canRedeem && !isRedeemed() && !isGameOver() && isWechat()) {
+        markPassed(); // 标记通关（未兑奖）
+        showRedeemScreen();
+      } else if (state.canRedeem && !isRedeemed() && !isGameOver() && !isWechat()) {
+        showNonWechatScreen();
+      } else {
+        showNoRedeemCompleteScreen();
+      }
+    } else {
+      document.getElementById('modal-title').textContent = '🎉 过关！';
+      document.getElementById('modal-text').textContent = `用了 ${state.steps} 步完成！`;
+      document.getElementById('level-modal').classList.add('active');
+    }
+  }
+
+  function nextLevel() {
+    document.getElementById('level-modal').classList.remove('active');
+    startLevel(state.currentLevel + 1);
+  }
+
+  function retryLevel() {
+    document.getElementById('fail-modal').classList.remove('active');
+    startLevel(state.currentLevel);
+  }
+
+  // ============ 兑奖页面（核心页面） ============
+  function showRedeemScreen() {
+    const deviceId = getDeviceId();
+
+    document.getElementById('complete-screen').innerHTML = `
+      <div class="complete-content">
+        <h1 class="complete-title">🎊 恭喜通关 🎊</h1>
+        <div class="info-card">
+          <h3>📍 前往腾讯云TVP展位</h3>
+          <p>请出示本页面给工作人员<br>即可参与 <strong style="color:#FFE156;">扭蛋机抽奖</strong> 🎰</p>
+        </div>
+        <div class="code-card">
+          <p class="code-label">🔐 兑奖验证码</p>
+          <div class="verification-code" id="verify-code"></div>
+          <div class="code-time" id="code-time"></div>
+          <div class="code-device">📱 设备已绑定</div>
+        </div>
+        <div class="warning-text">⚠️ 验证码持续变化，截图无效<br>每人仅限兑奖一次</div>
+        <div class="staff-section">
+          <span class="staff-label">—— 以下由工作人员操作 ——</span>
+          <button class="btn btn-staff" onclick="showStaffConfirm()">👨‍💼 确认兑奖</button>
         </div>
       </div>
     `;
 
-    el.addEventListener('pointerup', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      handleCardClick(index, el);
-    });
-
-    grid.appendChild(el);
-  });
-}
-
-function shuffleArray(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-function handleCardClick(index, el) {
-  if (state.isLocked) return;
-  if (state.cards[index].matched) return;
-  if (el.classList.contains('flipped')) return;
-
-  el.classList.remove('no-transition');
-  el.classList.add('flipped');
-  state.flippedCards.push({ index, el });
-
-  if (state.flippedCards.length === 2) {
-    state.steps++;
-    document.getElementById('steps-text').textContent = state.steps;
-    state.isLocked = true;
-
-    const [c1, c2] = state.flippedCards;
-    const name1 = state.cards[c1.index].name;
-    const name2 = state.cards[c2.index].name;
-
-    if (name1 === name2) {
-      setTimeout(() => {
-        state.cards[c1.index].matched = true;
-        state.cards[c2.index].matched = true;
-        c1.el.classList.add('matched', 'match-glow');
-        c2.el.classList.add('matched', 'match-glow');
-        state.matchCount++;
-        state.flippedCards = [];
-        state.isLocked = false;
-
-        if (state.matchCount === state.totalPairs) {
-          setTimeout(() => levelComplete(), 300);
-        }
-      }, 300);
-    } else {
-      setTimeout(() => {
-        c1.el.classList.add('no-transition');
-        c2.el.classList.add('no-transition');
-        requestAnimationFrame(() => {
-          c1.el.classList.remove('flipped');
-          c2.el.classList.remove('flipped');
-          requestAnimationFrame(() => {
-            c1.el.classList.remove('no-transition');
-            c2.el.classList.remove('no-transition');
-            state.flippedCards = [];
-            state.isLocked = false;
-          });
-        });
-      }, 800);
-    }
-  }
-}
-
-function startTimer() {
-  state.timer = setInterval(() => {
-    state.timeLeft--;
-    document.getElementById('timer-text').textContent = state.timeLeft;
-    if (state.timeLeft <= 0) {
-      clearInterval(state.timer);
-      state.timer = null;
-      state.isLocked = true;
-      handleLevelFail();
-    }
-  }, 1000);
-}
-
-function handleLevelFail() {
-  state.lives--;
-  document.getElementById('lives-text').textContent = state.lives;
-
-  if (state.lives <= 0) {
-    showGameOver();
-  } else {
-    document.getElementById('fail-title').textContent = '⏱ 时间到！';
-    document.getElementById('fail-text').textContent = `剩余机会：${state.lives} 次`;
-    const btn = document.getElementById('fail-btn');
-    btn.textContent = '重 试';
-    btn.onclick = retryLevel;
-    document.getElementById('fail-modal').classList.add('active');
-  }
-}
-
-function showGameOver() {
-  markGameOver();
-  state.canRedeem = false;
-
-  document.getElementById('complete-screen').innerHTML = `
-    <div class="complete-content">
-      <div class="gameover-notice">
-        <h2>😢 很遗憾，挑战失败</h2>
-        <p>三次机会已用完<br>感谢参与腾讯云TVP记忆码头！</p>
-        <button class="btn" onclick="restartGame()">重新开始（仅娱乐）</button>
-      </div>
-    </div>
-  `;
-  showScreen('complete-screen');
-}
-
-function restartGame() {
-  state.canRedeem = false;
-  state.lives = MAX_LIVES;
-  state.currentLevel = 0;
-  startLevel(0);
-}
-
-function levelComplete() {
-  if (state.timer) { clearInterval(state.timer); state.timer = null; }
-  if (state.currentLevel === LEVELS.length - 1) {
-    if (state.canRedeem && !isRedeemed() && !isGameOver() && isWechat()) {
-      markPassed(); // 标记通关（未兑奖）
-      showRedeemScreen();
-    } else if (state.canRedeem && !isRedeemed() && !isGameOver() && !isWechat()) {
-      showNonWechatScreen();
-    } else {
-      showNoRedeemCompleteScreen();
-    }
-  } else {
-    document.getElementById('modal-title').textContent = '🎉 过关！';
-    document.getElementById('modal-text').textContent = `用了 ${state.steps} 步完成！`;
-    document.getElementById('level-modal').classList.add('active');
-  }
-}
-
-function nextLevel() {
-  document.getElementById('level-modal').classList.remove('active');
-  startLevel(state.currentLevel + 1);
-}
-
-function retryLevel() {
-  document.getElementById('fail-modal').classList.remove('active');
-  startLevel(state.currentLevel);
-}
-
-// ============ 兑奖页面（核心页面） ============
-function showRedeemScreen() {
-  const deviceId = getDeviceId();
-
-  document.getElementById('complete-screen').innerHTML = `
-    <div class="complete-content">
-      <h1 class="complete-title">🎊 恭喜通关 🎊</h1>
-      <div class="info-card">
-        <h3>📍 前往腾讯云TVP展位</h3>
-        <p>请出示本页面给工作人员<br>即可参与 <strong style="color:#FFE156;">扭蛋机抽奖</strong> 🎰</p>
-      </div>
-      <div class="code-card">
-        <p class="code-label">🔐 兑奖验证码</p>
-        <div class="verification-code" id="verify-code"></div>
-        <div class="code-time" id="code-time"></div>
-        <div class="code-device">📱 设备已绑定</div>
-      </div>
-      <div class="warning-text">⚠️ 验证码持续变化，截图无效<br>每人仅限兑奖一次</div>
-      <div class="staff-section">
-        <p class="staff-label">—— 以下由工作人员操作 ——</p>
-        <button class="btn btn-staff" onclick="showStaffConfirm()">👨‍💼 确认兑奖</button>
-      </div>
-    </div>
-  `;
-
-  showScreen('complete-screen');
-  startCodeRefresh(deviceId);
-}
-
-// ============ 工作人员确认兑奖 ============
-function showStaffConfirm() {
-  document.getElementById('staff-confirm-modal').classList.add('active');
-}
-
-function closeStaffConfirm() {
-  document.getElementById('staff-confirm-modal').classList.remove('active');
-}
-
-function staffConfirmRedeem() {
-  document.getElementById('staff-confirm-modal').classList.remove('active');
-  markRedeemed(); // 正式标记为已兑奖
-  showRedeemSuccessScreen();
-}
-
-// ============ 兑奖成功页 ============
-function showRedeemSuccessScreen() {
-  // 停止验证码刷新
-  codeIntervals.forEach(id => clearInterval(id));
-  codeIntervals = [];
-
-  document.getElementById('complete-screen').innerHTML = `
-    <div class="complete-content">
-      <div class="success-notice">
-        <h2>✅ 兑奖成功！</h2>
-        <p>感谢参与腾讯云TVP记忆码头活动！<br>祝您活动愉快 🎉</p>
-        <button class="btn" onclick="replayGame()">再玩一次（仅娱乐）</button>
-      </div>
-    </div>
-  `;
-}
-
-// ============ 非微信环境 ============
-function showNonWechatScreen() {
-  document.getElementById('complete-screen').innerHTML = `
-    <div class="complete-content">
-      <h1 class="complete-title">🎊 通关成功 🎊</h1>
-      <div class="info-card">
-        <h3>⚠️ 当前无法兑奖</h3>
-        <p>检测到非微信环境<br><span style="color:#FF6B6B;">请在微信中扫码重新通关方可兑奖</span><br><span style="color:#4FC3F7;font-size:0.8rem;">其他浏览器通关兑奖无效</span></p>
-      </div>
-      <button class="btn" style="margin-top:20px;" onclick="replayGame()">再来一次</button>
-    </div>
-  `;
-  showScreen('complete-screen');
-}
-
-// ============ 无兑奖资格通关 ============
-function showNoRedeemCompleteScreen() {
-  let reason = '';
-  if (isRedeemed()) {
-    reason = '您已兑过奖，本次无兑奖资格哦～';
-  } else if (isGameOver()) {
-    reason = '之前已用完3次机会，本次无兑奖资格哦～';
-  } else {
-    reason = '本次无兑奖资格哦～';
-  }
-
-  document.getElementById('complete-screen').innerHTML = `
-    <div class="complete-content">
-      <h1 class="complete-title">🎊 通关成功 🎊</h1>
-      <div class="info-card">
-        <h3>🎉 挑战成功！</h3>
-        <p>你是记忆高手！<br><span style="color:#FF6B6B;">${reason}</span></p>
-      </div>
-      <button class="btn" style="margin-top:20px;" onclick="replayGame()">再来一次</button>
-    </div>
-  `;
-  showScreen('complete-screen');
-}
-
-// ============ 已兑奖页 ============
-function renderRedeemedPage() {
-  document.getElementById('complete-screen').innerHTML = `
-    <div class="complete-content">
-      <div class="redeemed-notice">
-        <h2>🎉 您已参与过本次活动</h2>
-        <p>您已兑过奖，本次无兑奖资格哦～<br>感谢您对腾讯云TVP的关注！</p>
-        <button class="btn" onclick="replayGame()">再玩一次（仅娱乐）</button>
-      </div>
-    </div>
-  `;
-}
-
-function replayGame() {
-  state.canRedeem = false;
-  state.lives = MAX_LIVES;
-  state.currentLevel = 0;
-  startLevel(0);
-}
-
-// ============ 设备指纹 ============
-function getDeviceId() {
-  let stored = localStorage.getItem('tvp_device_id');
-  if (stored) return stored;
-  const raw = [
-    navigator.userAgent, navigator.language,
-    screen.width + 'x' + screen.height + 'x' + screen.colorDepth,
-    new Date().getTimezoneOffset(),
-    navigator.hardwareConcurrency || '',
-    getCanvasFingerprint()
-  ].join('|');
-  const id = hashCode(raw).toString(36);
-  localStorage.setItem('tvp_device_id', id);
-  return id;
-}
-
-function getCanvasFingerprint() {
-  try {
-    const c = document.createElement('canvas');
-    const ctx = c.getContext('2d');
-    ctx.textBaseline = 'top';
-    ctx.font = '14px Arial';
-    ctx.fillText('TVP2025', 2, 2);
-    return c.toDataURL().slice(-20);
-  } catch (e) { return 'no-canvas'; }
-}
-
-function hashCode(str) {
-  let hash = 5381;
-  for (let i = 0; i < str.length; i++) {
-    hash = ((hash << 5) + hash + str.charCodeAt(i)) & 0x7FFFFFFF;
-  }
-  return hash;
-}
-
-function generateCode(deviceId, timestamp) {
-  const period = Math.floor(timestamp / 10000);
-  const seed = hashCode(deviceId + '-' + period + '-tvp2025');
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let code = 'TVP-';
-  for (let i = 0; i < 4; i++) code += chars[Math.abs((seed >> (i * 5)) + i * 7) % chars.length];
-  code += '-';
-  for (let i = 4; i < 8; i++) code += chars[Math.abs((seed >> (i * 4)) + i * 3) % chars.length];
-  return code;
-}
-
-let codeIntervals = [];
-function startCodeRefresh(deviceId) {
-  codeIntervals.forEach(id => clearInterval(id));
-  codeIntervals = [];
-  function update() {
-    const codeEl = document.getElementById('verify-code');
-    const timeEl = document.getElementById('code-time');
-    if (!codeEl || !timeEl) return;
-    codeEl.textContent = generateCode(deviceId, Date.now());
-    const d = new Date();
-    timeEl.textContent = '⏱ ' + d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0') + ':' + d.getSeconds().toString().padStart(2,'0');
-  }
-  update();
-  codeIntervals.push(setInterval(update, 1000));
-  codeIntervals.push(setInterval(() => {
-    const el = document.getElementById('verify-code');
-    if (el) el.textContent = generateCode(deviceId, Date.now());
-  }, 10000));
-}
-
-// ============ 初始化 ============
-(function init() {
-  // 优先级：已兑奖 > 已通关未兑奖 > 正常开始
-  if (isRedeemed()) {
     showScreen('complete-screen');
-    renderRedeemedPage();
-    return;
+    startCodeRefresh(deviceId);
   }
-  // 已通关但未兑奖 → 恢复兑奖页面
-  if (isPassed()) {
+
+  // ============ 工作人员确认兑奖 ============
+  function showStaffConfirm() {
+    document.getElementById('staff-confirm-modal').classList.add('active');
+  }
+
+  function closeStaffConfirm() {
+    document.getElementById('staff-confirm-modal').classList.remove('active');
+  }
+
+  function staffConfirmRedeem() {
+    document.getElementById('staff-confirm-modal').classList.remove('active');
+    markRedeemed(); // 正式标记为已兑奖
+    showRedeemSuccessScreen();
+  }
+
+  // ============ 兑奖成功页 ============
+  function showRedeemSuccessScreen() {
+    // 停止验证码刷新
+    codeIntervals.forEach(id => clearInterval(id));
+    codeIntervals = [];
+
+    document.getElementById('complete-screen').innerHTML = `
+      <div class="complete-content">
+        <div class="success-notice">
+          <h2>✅ 兑奖成功！</h2>
+          <p>感谢参与腾讯云TVP记忆码头活动！<br>祝您活动愉快 🎉</p>
+          <button class="btn" onclick="replayGame()">再玩一次（仅娱乐）</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // ============ 非微信环境 ============
+  function showNonWechatScreen() {
+    document.getElementById('complete-screen').innerHTML = `
+      <div class="complete-content">
+        <h1 class="complete-title">🎊 通关成功 🎊</h1>
+        <div class="info-card">
+          <h3>⚠️ 当前无法兑奖</h3>
+          <p>检测到非微信环境<br><span style="color:#FF6B6B;">请在微信中扫码重新通关方可兑奖</span><br><span style="color:#4FC3F7;font-size:0.8rem;">其他浏览器通关兑奖无效</span></p>
+        </div>
+        <button class="btn" style="margin-top:20px;" onclick="replayGame()">再来一次</button>
+      </div>
+    `;
     showScreen('complete-screen');
-    showRedeemScreen();
-    return;
   }
-  // 检查 IndexedDB
-  checkIndexedDB((redeemed) => {
-    if (redeemed) {
-      localStorage.setItem('tvp_redeemed', 'true');
-      sessionStorage.setItem('tvp_redeemed', 'true');
+
+  // ============ 无兑奖资格通关 ============
+  function showNoRedeemCompleteScreen() {
+    let reason = '';
+    if (isRedeemed()) {
+      reason = '您已兑过奖，本次无兑奖资格哦～';
+    } else if (isGameOver()) {
+      reason = '之前已用完3次机会，本次无兑奖资格哦～';
+    } else {
+      reason = '本次无兑奖资格哦～';
+    }
+
+    document.getElementById('complete-screen').innerHTML = `
+      <div class="complete-content">
+        <h1 class="complete-title">🎊 通关成功 🎊</h1>
+        <div class="info-card">
+          <h3>🎉 挑战成功！</h3>
+          <p>你是记忆高手！<br><span style="color:#FF6B6B;">${reason}</span></p>
+        </div>
+        <button class="btn" style="margin-top:20px;" onclick="replayGame()">再来一次</button>
+      </div>
+    `;
+    showScreen('complete-screen');
+  }
+
+  // ============ 已兑奖页 ============
+  function renderRedeemedPage() {
+    document.getElementById('complete-screen').innerHTML = `
+      <div class="complete-content">
+        <div class="redeemed-notice">
+          <h2>🎉 您已参与过本次活动</h2>
+          <p>您已兑过奖，本次无兑奖资格哦～<br>感谢您对腾讯云TVP的关注！</p>
+          <button class="btn" onclick="replayGame()">再玩一次（仅娱乐）</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function replayGame() {
+    state.canRedeem = false;
+    state.lives = MAX_LIVES;
+    state.currentLevel = 0;
+    startLevel(0);
+  }
+
+  // ============ 设备指纹 ============
+  function getDeviceId() {
+    let stored = localStorage.getItem('tvp_device_id');
+    if (stored) return stored;
+    const raw = [
+      navigator.userAgent, navigator.language,
+      screen.width + 'x' + screen.height + 'x' + screen.colorDepth,
+      new Date().getTimezoneOffset(),
+      navigator.hardwareConcurrency || '',
+      getCanvasFingerprint()
+    ].join('|');
+    const id = hashCode(raw).toString(36);
+    localStorage.setItem('tvp_device_id', id);
+    return id;
+  }
+
+  function getCanvasFingerprint() {
+    try {
+      const c = document.createElement('canvas');
+      const ctx = c.getContext('2d');
+      ctx.textBaseline = 'top';
+      ctx.font = '14px Arial';
+      ctx.fillText('TVP2025', 2, 2);
+      return c.toDataURL().slice(-20);
+    } catch (e) { return 'no-canvas'; }
+  }
+
+  function hashCode(str) {
+    let hash = 5381;
+    for (let i = 0; i < str.length; i++) {
+      hash = ((hash << 5) + hash + str.charCodeAt(i)) & 0x7FFFFFFF;
+    }
+    return hash;
+  }
+
+  function generateCode(deviceId, timestamp) {
+    const period = Math.floor(timestamp / 10000);
+    const seed = hashCode(deviceId + '-' + period + '-tvp2025');
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = 'TVP-';
+    for (let i = 0; i < 4; i++) code += chars[Math.abs((seed >> (i * 5)) + i * 7) % chars.length];
+    code += '-';
+    for (let i = 4; i < 8; i++) code += chars[Math.abs((seed >> (i * 4)) + i * 3) % chars.length];
+    return code;
+  }
+
+  let codeIntervals = [];
+  function startCodeRefresh(deviceId) {
+    codeIntervals.forEach(id => clearInterval(id));
+    codeIntervals = [];
+    function update() {
+      const codeEl = document.getElementById('verify-code');
+      const timeEl = document.getElementById('code-time');
+      if (!codeEl || !timeEl) return;
+      codeEl.textContent = generateCode(deviceId, Date.now());
+      const d = new Date();
+      timeEl.textContent = '⏱ ' + d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0') + ':' + d.getSeconds().toString().padStart(2,'0');
+    }
+    update();
+    codeIntervals.push(setInterval(update, 1000));
+  }
+
+  // ============ 初始化 ============
+  (function init() {
+    // 优先级：已兑奖 > 已通关未兑奖 > 正常开始
+    if (isRedeemed()) {
       showScreen('complete-screen');
       renderRedeemedPage();
+      return;
     }
-  });
-})();
+    // 已通关但未兑奖 → 恢复兑奖页面
+    if (isPassed()) {
+      showScreen('complete-screen');
+      showRedeemScreen();
+      return;
+    }
+    // 检查 IndexedDB
+    checkIndexedDB((redeemed) => {
+      if (redeemed) {
+        localStorage.setItem('tvp_redeemed', 'true');
+        sessionStorage.setItem('tvp_redeemed', 'true');
+        showScreen('complete-screen');
+        renderRedeemedPage();
+      }
+    });
+  })();
 </script>
 </body>
 </html>
